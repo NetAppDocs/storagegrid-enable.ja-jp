@@ -2,9 +2,9 @@
 sidebar: sidebar 
 permalink: technical-reports/commvault-solution-overview.html 
 keywords: Backup, on-premises, commvault, storagegrid, object, S3, WORM 
-summary: お客様とNetApp ITによって実装されたStorageGRID構成のユースケースをご紹介します。 
+summary: ラボのセットアップで使用されたILMポリシー、ハードウェア、ソフトウェア要件など、テスト済みのCommvaultおよびStorageGRIDソリューションを確認してください。 
 ---
-= テスト済みソリューションの概要
+= テスト済みのCommvaultおよびNetApp StorageGRIDソリューション構成
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -14,14 +14,14 @@ summary: お客様とNetApp ITによって実装されたStorageGRID構成のユ
 
 
 [role="lead"]
-テスト済みの解決策は、CommvaultとNetAppのソリューションを組み合わせて、強力な共同解決策を構築しました。
+テストされたソリューションは、Commvaultデータ保護ソフトウェアとNetApp StorageGRIDオブジェクトストレージを組み合わせた統合バックアップソリューションです。独自のデプロイメントを計画する際には、ラボの構成を参考にしてください。
 
 
 
 [[solution-setup]]
 == ソリューションのセットアップ
 
-このラボStorageGRID環境は、4台のNetApp StorageGRID SG5712アプライアンス、1台の仮想プライマリ管理ノード、1台の仮想ゲートウェイノードで構成されています。SG5712アプライアンスは、ベースライン構成であるエントリレベルオプションです。NetApp StorageGRID SG5760やSG6060などの高パフォーマンスアプライアンスを選択すると、パフォーマンスが大幅に向上します。サイジングの支援については、NetApp StorageGRID 解決策 アーキテクトにお問い合わせください。
+ラボのセットアップでは、StorageGRID環境は、4台のNetApp StorageGRID SG5712アプライアンス、1台の仮想プライマリ管理ノード、および1台の仮想ゲートウェイノードで構成されていました。SG5712アプライアンスはエントリーレベルのオプションであり、ベースライン構成です。NetApp StorageGRID SG5760やSG6060などのより高性能なアプライアンスオプションを選択することで、パフォーマンスを大幅に向上させることができます。サイジングのサポートについては、NetApp StorageGRIDソリューションアーキテクトにご相談ください。
 
 StorageGRIDのデータ保護ポリシーでは、統合ライフサイクル管理（ILM）ポリシーを使用してデータを管理および保護します。ILMルールはポリシー内で上から下に評価されます。次の表に示すILMポリシーを実装しました。
 
@@ -54,7 +54,7 @@ StorageGRIDのデータ保護ポリシーでは、統合ライフサイクル管
 [[storagegrid-hardware-specifications]]
 == StorageGRIDハードウェア
 
-次の表に、このテストで使用したNetApp StorageGRIDハードウェアを示します。10Gbpsネットワークを備えたStorageGRID SG5712アプライアンスはエントリレベルのオプションで、ベースライン構成です。必要に応じて、25Gbpsネットワーク用にSG5712を設定できます。
+10Gbpsネットワークを備えたStorageGRID SG5712アプライアンスはエントリーレベルのオプションであり、ベースライン構成です。オプションとして、SG5712は25Gbpsネットワーク用に構成できます。以下の表に、このテストで使用したNetApp StorageGRIDハードウェアを示します：
 
 [cols="1a,1a,1a,1a,1a"]
 |===
@@ -80,9 +80,9 @@ NetApp StorageGRID SG5760、SG6060、オールフラッシュSGF6112アプライ
 [[commvault-and-storagegrid-software-requirements]]
 == CommvaultとStorageGRIDのソフトウェア要件
 
-次の表に、テスト用にVMwareソフトウェアにインストールしたCommvaultおよびNetApp StorageGRIDソフトウェアのソフトウェア要件を示します。4つのMediaAgentデータ転送マネージャと1つのCommServeサーバがインストールされました。このテストでは、VMwareインフラ用に10Gbpsネットワークを実装しました。次の表
+このセクションでは、テスト用にVMwareにインストールされたCommvaultおよびNetApp StorageGRIDソフトウェアについて説明します。4つのMediaAgentデータ転送マネージャーと1つのCommServeサーバーがインストールされました。テストでは、VMwareインフラストラクチャに10Gbpsネットワークが実装されました。
 
-次の表に、Commvaultソフトウェアの総システム要件を示します。
+以下の表は、Commvaultソフトウェアのシステム要件全体を示しています：
 
 [cols="1a,1a,1a,1a,1a,1a"]
 |===
@@ -183,9 +183,9 @@ DDB
 200 ~ 80、000 K
 
 |===
-このテスト環境では、NetApp EシリーズE2812ストレージアレイ上のVMwareに、1つの仮想プライマリ管理ノードと1つの仮想ゲートウェイノードを導入しました。各ノードを別 々 のサーバに配置し、本番環境の最小要件を次の表に示します。
+テスト環境では、1つの仮想プライマリ管理ノードと1つの仮想ゲートウェイノードが、NetApp EシリーズE2812ストレージアレイ上のVMwareにデプロイされました。各ノードは、本番環境の最小要件を満たす別々のサーバー上に配置されました。
 
-次の表に、StorageGRIDの仮想管理ノードとゲートウェイノードの要件を示します。
+StorageGRID仮想管理ノードおよびゲートウェイノードの要件を次の表に示します：
 
 [cols="1a,1a,1a,1a,1a"]
 |===

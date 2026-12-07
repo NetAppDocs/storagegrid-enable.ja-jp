@@ -1367,7 +1367,6 @@ Dremioは、Byte range GETを使用して、クエリ中に同じオブジェク
   <block id="95493dca7eed37cfb9bfd6cc90ef1959" category="paragraph">高度な機能（ライブリストア）</block>
   <block id="eaa4dc5078017a5c5bebf383ab6f5124" category="paragraph">サポートされます</block>
   <block id="aa7f77e663b832d5b0e544c5511e680c" category="paragraph">サポート対象外</block>
-  <block id="4e50e1ccf2606dc28761309b196f635e" category="paragraph">テスト済みの解決策は、CommvaultとNetAppのソリューションを組み合わせて、強力な共同解決策を構築しました。</block>
   <block id="8de8885619770caac462899bd9ad1a3c" category="paragraph">Commvault Complete Backup and Recoveryソフトウェアは、エンタープライズレベルの統合データおよび情報管理解決策で、単一プラットフォーム上に一から構築され、統合コードベースを備えています。すべての機能がバックエンドテクノロジを共有し、データの保護、管理、アクセスに完全に統合されたアプローチによる比類のないメリットとメリットをもたらします。このソフトウェアには、データを保護、アーカイブ、分析、複製、検索するためのモジュールが含まれています。これらのモジュールは、相互にシームレスに連携する、共通のバックエンドサービスと高度な機能セットを共有しています。解決策は、企業のデータ管理のあらゆる側面に対応しながら、無限の拡張性とかつてないデータと情報の制御を提供します。</block>
   <block id="d578ff088a7606a2f2f8b20f068b5b62" category="paragraph">Commvaultソフトウェアプラットフォームの主な機能は次のとおりです。</block>
   <block id="a9f9086df1d2d57873ce7ad72a8f3503" category="list-text">仮想サーバと物理サーバ、NASシステム、クラウドベースのインフラ、モバイルデバイス上のすべての主要なオペレーティングシステム、アプリケーション、データベースをサポートする完全なデータ保護解決策。</block>
@@ -1386,7 +1385,6 @@ Dremioは、Byte range GETを使用して、クエリ中に同じオブジェク
   <block id="d470af9a0291f968f65b28b830fc86cd" category="list-text">オブジェクトをリモートサイトにコピーしてWANのレイテンシとコストを最小限に抑えること。</block>
   <block id="7bd9a8aa8ea326b44f2bcde2f3609ff5" category="paragraph">StorageGRIDにオブジェクトが格納されると、その場所やコピーの数に関係なく、オブジェクトに1つのオブジェクトとしてアクセスできます。この動作はディザスタリカバリに不可欠です。ディザスタリカバリでは、データの1つのバックアップコピーが破損しても、StorageGRIDはデータをリストアできます。</block>
   <block id="118e6fb1b88f8c0f0cfd7dee3bf51a37" category="paragraph">バックアップデータをプライマリストレージに保持すると、コストがかかる場合があります。NetApp StorageGRIDを使用すると、使用頻度の低いバックアップデータをStorageGRIDに移行してプライマリストレージのスペースを解放しながら、StorageGRIDのさまざまな機能を活用できます。バックアップデータの価値は時間の経過とともに変化し、保存コストも変化します。StorageGRIDを使用すると、データの保持性を高めながら、プライマリストレージのコストを最小限に抑えることができます。</block>
-  <block id="a3ad938334ebe31fa6bd5526fdde0c2d" category="paragraph">このラボStorageGRID環境は、4台のNetApp StorageGRID SG5712アプライアンス、1台の仮想プライマリ管理ノード、1台の仮想ゲートウェイノードで構成されています。SG5712アプライアンスは、ベースライン構成であるエントリレベルオプションです。NetApp StorageGRID SG5760やSG6060などの高パフォーマンスアプライアンスを選択すると、パフォーマンスが大幅に向上します。サイジングの支援については、NetApp StorageGRID 解決策 アーキテクトにお問い合わせください。</block>
   <block id="9bae64ff51701a09557836797ee3739f" category="cell">ILMルール</block>
   <block id="619dd4db8171a8f1bf978f44c9cf10c4" category="cell">絞り込み</block>
   <block id="80cb0c66c0080d1e4c291f66705ba62d" category="cell">取り込み動作</block>
@@ -1898,12 +1896,7 @@ StorageGRIDでは、ストレージノードのパフォーマンスが高いノ
   <block id="5ace00d58e334797dd5e45b5bf7c59af" category="section-title">ソリューションのセットアップ</block>
   <block id="2be15e39561fa84b25d0eba23d56166d" category="paragraph">StorageGRIDのデータ保護ポリシーでは、統合ライフサイクル管理（ILM）ポリシーを使用してデータを管理および保護します。ILMルールはポリシー内で上から下に評価されます。次の表に示すILMポリシーを実装しました。</block>
   <block id="fabdad0ed11dbcf22ebcc439b13c8b39" category="section-title">StorageGRIDハードウェア</block>
-  <block id="9b937818d08afa5201fb28d96b471ef4" category="paragraph">次の表に、このテストで使用したNetApp StorageGRIDハードウェアを示します。10Gbpsネットワークを備えたStorageGRID SG5712アプライアンスはエントリレベルのオプションで、ベースライン構成です。必要に応じて、25Gbpsネットワーク用にSG5712を設定できます。</block>
   <block id="504f6d3f951c7f8eedbdd452f719fd08" category="section-title">CommvaultとStorageGRIDのソフトウェア要件</block>
-  <block id="b301ee4b9911f0f8321c64e6c4bee15b" category="paragraph">次の表に、テスト用にVMwareソフトウェアにインストールしたCommvaultおよびNetApp StorageGRIDソフトウェアのソフトウェア要件を示します。4つのMediaAgentデータ転送マネージャと1つのCommServeサーバがインストールされました。このテストでは、VMwareインフラ用に10Gbpsネットワークを実装しました。次の表</block>
-  <block id="0f0740e8993dbdec76dca742beba6153" category="paragraph">次の表に、Commvaultソフトウェアの総システム要件を示します。</block>
-  <block id="50206f2358d7c5fce774f80e114e73f4" category="paragraph">このテスト環境では、NetApp EシリーズE2812ストレージアレイ上のVMwareに、1つの仮想プライマリ管理ノードと1つの仮想ゲートウェイノードを導入しました。各ノードを別 々 のサーバに配置し、本番環境の最小要件を次の表に示します。</block>
-  <block id="85e7d98a8f11e7daca0801c35ec37b71" category="paragraph">次の表に、StorageGRIDの仮想管理ノードとゲートウェイノードの要件を示します。</block>
   <block id="02a8b3b83eb008ecdcb701c8575e79b3" category="summary">StorageGRIDの管理セキュリティ機能を確認します。</block>
   <block id="7c850e41b876cefed53e05371dd22fcc" category="doc">管理セキュリティ機能</block>
   <block id="21021ea0e52be8e9c599f4dff41e5be0" category="cell">機能</block>
@@ -3458,4 +3451,13 @@ StorageGRIDでは、ストレージノードのパフォーマンスが高いノ
   <block id="9bcef99ac69179506104bc1a219370b4" category="list-text"><block ref="778e8289811af1130cb32a43d9f5bebf" prefix="" category="inline-code"></block></block>
   <block id="85d18b76832b43fb6d1cbc2dbcbb077d" category="list-text"><block ref="b601ce715bcbacbaf5adf14ea523938a" prefix="" category="inline-code"></block></block>
   <block id="1ea1e8a4588340cf0e25df3c8bc69bb7" category="list-text"><block ref="09f7639dfb26383ef118c948a1c0001b" prefix="" category="inline-code"></block>例えば、以下のコマンド例をご覧ください：</block>
+  <block id="41cc091f417ae093eb274aa009019d66" category="summary">ラボのセットアップで使用されたILMポリシー、ハードウェア、ソフトウェア要件など、テスト済みのCommvaultおよびStorageGRIDソリューションを確認してください。</block>
+  <block id="b8a6b4a259de4b07e5aefc2ccea25418" category="doc">テスト済みのCommvaultおよびNetApp StorageGRIDソリューション構成</block>
+  <block id="f1dd4cd4ce532245e92e8b5497218724" category="paragraph">テストされたソリューションは、Commvaultデータ保護ソフトウェアとNetApp StorageGRIDオブジェクトストレージを組み合わせた統合バックアップソリューションです。独自のデプロイメントを計画する際には、ラボの構成を参考にしてください。</block>
+  <block id="7228cf058fb7ffe206ae122766c469d6" category="paragraph">ラボのセットアップでは、StorageGRID環境は、4台のNetApp StorageGRID SG5712アプライアンス、1台の仮想プライマリ管理ノード、および1台の仮想ゲートウェイノードで構成されていました。SG5712アプライアンスはエントリーレベルのオプションであり、ベースライン構成です。NetApp StorageGRID SG5760やSG6060などのより高性能なアプライアンスオプションを選択することで、パフォーマンスを大幅に向上させることができます。サイジングのサポートについては、NetApp StorageGRIDソリューションアーキテクトにご相談ください。</block>
+  <block id="d276e52b5b2f2298ab75b5e815caee86" category="paragraph">10Gbpsネットワークを備えたStorageGRID SG5712アプライアンスはエントリーレベルのオプションであり、ベースライン構成です。オプションとして、SG5712は25Gbpsネットワーク用に構成できます。以下の表に、このテストで使用したNetApp StorageGRIDハードウェアを示します：</block>
+  <block id="52d5621180021e5db42bbb5deff3ba4a" category="paragraph">このセクションでは、テスト用にVMwareにインストールされたCommvaultおよびNetApp StorageGRIDソフトウェアについて説明します。4つのMediaAgentデータ転送マネージャーと1つのCommServeサーバーがインストールされました。テストでは、VMwareインフラストラクチャに10Gbpsネットワークが実装されました。</block>
+  <block id="924c4b4a482431806d4106247d0842a3" category="paragraph">以下の表は、Commvaultソフトウェアのシステム要件全体を示しています：</block>
+  <block id="e06cb416661e251ece85604266f5fc35" category="paragraph">テスト環境では、1つの仮想プライマリ管理ノードと1つの仮想ゲートウェイノードが、NetApp EシリーズE2812ストレージアレイ上のVMwareにデプロイされました。各ノードは、本番環境の最小要件を満たす別々のサーバー上に配置されました。</block>
+  <block id="bf35b7e7a24afb8fe4a9fa8a0daa758b" category="paragraph">StorageGRID仮想管理ノードおよびゲートウェイノードの要件を次の表に示します：</block>
 </blocks>
